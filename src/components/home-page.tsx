@@ -12,28 +12,19 @@ import {
   PhoneIcon,
   PinIcon
 } from "@/components/icons";
-import { ThemeToggle } from "@/components/theme-toggle";
-import {
-  heroPillars,
-  clientMarks,
-  credentials,
-  experience,
-  featuredProject,
-  heroStats,
-  impactMetrics,
-  personalProfile,
-  recruiterChecklist,
-  services,
-  skillGroups,
-  technologyMarks
-} from "@/data/site-content";
+import { LocaleSwitcher } from "@/components/locale-switcher";
 import { HeroArtwork, LogoCollection } from "@/components/site-visuals";
+import { ThemeToggle } from "@/components/theme-toggle";
+import { getSiteContent } from "@/data/site-content";
+import type { Locale } from "@/i18n/config";
 
 type SectionIntroProps = {
   eyebrow: string;
   title: string;
   description: string;
 };
+
+type ServiceIconType = "interface" | "code" | "cloud" | "leadership";
 
 function SectionIntro({ eyebrow, title, description }: SectionIntroProps) {
   return (
@@ -45,7 +36,7 @@ function SectionIntro({ eyebrow, title, description }: SectionIntroProps) {
   );
 }
 
-function ServiceIcon({ icon }: { icon: (typeof services)[number]["icon"] }) {
+function ServiceIcon({ icon }: { icon: ServiceIconType }) {
   if (icon === "interface") {
     return <InterfaceIcon className="service-icon" />;
   }
@@ -61,7 +52,28 @@ function ServiceIcon({ icon }: { icon: (typeof services)[number]["icon"] }) {
   return <LeadershipIcon className="service-icon" />;
 }
 
-export function HomePage() {
+type HomePageProps = {
+  locale: Locale;
+};
+
+export function HomePage({ locale }: HomePageProps) {
+  const content = getSiteContent(locale);
+  const {
+    clientMarks,
+    credentials,
+    experience,
+    featuredProject,
+    heroPillars,
+    heroStats,
+    impactMetrics,
+    personalProfile,
+    recruiterChecklist,
+    services,
+    skillGroups,
+    technologyMarks,
+    ui
+  } = content;
+
   return (
     <main className="site-shell">
       <div className="ambient ambient-left" />
@@ -79,32 +91,35 @@ export function HomePage() {
             />
           </span>
           <span className="brand-copy">
-            <strong>alonsoalcuadrado.com</strong>
-            <span>Senior Full-Stack Developer</span>
+            <strong>{ui.brand.title}</strong>
+            <span>{ui.brand.subtitle}</span>
           </span>
         </a>
 
         <div className="topbar-actions">
-          <nav className="topnav" aria-label="Primary">
-            <a href="#services">Services</a>
-            <a href="#experience">Experience</a>
-            <a href="#stack">Stack</a>
-            <a href="#contact">Contact</a>
+          <nav aria-label={ui.aria.primaryNavigation} className="topnav">
+            <a href="#services">{ui.navigation.services}</a>
+            <a href="#experience">{ui.navigation.experience}</a>
+            <a href="#stack">{ui.navigation.stack}</a>
+            <a href="#contact">{ui.navigation.contact}</a>
           </nav>
-          <ThemeToggle />
+          <div className="topbar-controls">
+            <LocaleSwitcher currentLocale={locale} label={ui.localeSwitcher.navLabel} />
+            <ThemeToggle labels={ui.themeToggle} />
+          </div>
         </div>
       </header>
 
       <section className="hero-panel" id="top">
         <div className="hero-copy">
-          <span className="hero-kicker">Recruiter-first personal platform</span>
+          <span className="hero-kicker">{ui.hero.kicker}</span>
 
           <h1>{personalProfile.shortName}</h1>
 
           <div className="hero-intro">
             <p className="hero-lead">{personalProfile.headline}</p>
 
-            <div className="hero-pillar-list" aria-label="Core strengths">
+            <div className="hero-pillar-list" aria-label={ui.aria.coreStrengths}>
               {heroPillars.map((pillar) => (
                 <span className="hero-pillar" key={pillar}>
                   {pillar}
@@ -118,11 +133,11 @@ export function HomePage() {
 
           <div className="hero-actions">
             <a className="primary-button" href={`mailto:${personalProfile.email}`}>
-              Let&apos;s Talk
+              {ui.hero.primaryAction}
               <ArrowUpRightIcon className="button-icon" />
             </a>
             <a className="secondary-button" href="#experience">
-              Explore Experience
+              {ui.hero.secondaryAction}
             </a>
           </div>
 
@@ -182,19 +197,19 @@ export function HomePage() {
             <div className="profile-links">
               <a href="https://linkedin.com/in/alonsoalcuadrado" rel="noreferrer" target="_blank">
                 <LinkedInIcon className="profile-link-icon" />
-                LinkedIn
+                {ui.labels.linkedIn}
               </a>
               <a href="https://github.com/alonsoalcuadrado" rel="noreferrer" target="_blank">
                 <GitHubIcon className="profile-link-icon" />
-                GitHub
+                {ui.labels.github}
               </a>
             </div>
           </div>
 
-          <HeroArtwork />
+          <HeroArtwork chips={ui.hero.artworkChips} labels={ui.hero.artworkLabels} />
 
           <div className="quick-scan">
-            <span className="panel-eyebrow">Why recruiters stop scrolling</span>
+            <span className="panel-eyebrow">{ui.hero.quickScanEyebrow}</span>
             <ul>
               {recruiterChecklist.map((item) => (
                 <li key={item}>{item}</li>
@@ -206,24 +221,24 @@ export function HomePage() {
 
       <section className="logo-stage">
         <LogoCollection
-          eyebrow="Selected clients"
-          title="Experience shaped inside recognizable teams and high-pressure environments."
-          description="A more visual snapshot of the companies and product contexts behind the engineering work."
+          description={ui.logoCollections.clients.description}
+          eyebrow={ui.logoCollections.clients.eyebrow}
           marks={clientMarks}
+          title={ui.logoCollections.clients.title}
         />
         <LogoCollection
-          eyebrow="Core toolkit"
-          title="Modern engineering stack with strong frontend taste and backend depth."
-          description="These are the technologies most closely associated with Erick's product, platform, and cloud delivery work."
+          description={ui.logoCollections.technologies.description}
+          eyebrow={ui.logoCollections.technologies.eyebrow}
           marks={technologyMarks}
+          title={ui.logoCollections.technologies.title}
         />
       </section>
 
       <section className="content-section" id="services">
         <SectionIntro
-          eyebrow="Services"
-          title="What I can help companies ship faster and better."
-          description="This site is designed to help hiring managers and recruiters understand value quickly: product execution, architecture depth, backend capability, and delivery leadership."
+          description={ui.servicesSection.description}
+          eyebrow={ui.servicesSection.eyebrow}
+          title={ui.servicesSection.title}
         />
 
         <div className="services-grid">
@@ -246,9 +261,9 @@ export function HomePage() {
 
       <section className="content-section impact-section">
         <SectionIntro
-          eyebrow="Impact"
-          title="Numbers that make the story easier to trust."
-          description="Across airlines, retail, fintech, and enterprise delivery, the pattern is consistent: improve performance, reduce friction, and leave systems easier to scale."
+          description={ui.impactSection.description}
+          eyebrow={ui.impactSection.eyebrow}
+          title={ui.impactSection.title}
         />
 
         <div className="impact-grid">
@@ -264,9 +279,9 @@ export function HomePage() {
 
       <section className="content-section" id="experience">
         <SectionIntro
-          eyebrow="Experience"
-          title="A career shaped by enterprise systems, frontend depth, and technical ownership."
-          description="The timeline below highlights the environments, outcomes, and technologies behind Erick&apos;s work so recruiters can assess fit in one pass."
+          description={ui.experienceSection.description}
+          eyebrow={ui.experienceSection.eyebrow}
+          title={ui.experienceSection.title}
         />
 
         <div className="timeline">
@@ -285,7 +300,11 @@ export function HomePage() {
 
               <p className="timeline-summary">{item.summary}</p>
 
-              {item.clients ? <p className="timeline-clients">Client footprint: {item.clients}</p> : null}
+              {item.clients ? (
+                <p className="timeline-clients">
+                  {ui.labels.clientFootprint}: {item.clients}
+                </p>
+              ) : null}
 
               <ul className="timeline-points">
                 {item.highlights.map((highlight) => (
@@ -306,9 +325,9 @@ export function HomePage() {
       <section className="content-section split-layout">
         <div className="feature-card">
           <SectionIntro
-            eyebrow="Featured Project"
-            title={`${featuredProject.title} - ${featuredProject.category}`}
             description={featuredProject.summary}
+            eyebrow={ui.featuredProjectSection.eyebrow}
+            title={`${featuredProject.title} - ${featuredProject.category}`}
           />
 
           <ul className="feature-list">
@@ -320,9 +339,9 @@ export function HomePage() {
 
         <div className="credentials-card">
           <SectionIntro
-            eyebrow="Credentials"
-            title="Certifications and academic foundation."
-            description="A strong engineering base grounded in automation, embedded systems, frontend specialization, and continuing cloud growth."
+            description={ui.credentialsSection.description}
+            eyebrow={ui.credentialsSection.eyebrow}
+            title={ui.credentialsSection.title}
           />
 
           <div className="credential-list">
@@ -338,9 +357,9 @@ export function HomePage() {
 
       <section className="content-section" id="stack">
         <SectionIntro
-          eyebrow="Stack"
-          title="Technology coverage that spans product, platform, and release workflows."
-          description="From polished interfaces to backend APIs and cloud release pipelines, the stack is broad enough for ownership and deep enough for senior-level execution."
+          description={ui.stackSection.description}
+          eyebrow={ui.stackSection.eyebrow}
+          title={ui.stackSection.title}
         />
 
         <div className="stack-grid">
@@ -362,18 +381,14 @@ export function HomePage() {
       <section className="content-section contact-section" id="contact">
         <div className="contact-panel">
           <div className="contact-copy">
-            <span className="section-eyebrow">Contact</span>
-            <h2>Looking for a senior engineer who can execute, architect, and lead?</h2>
-            <p>
-              This first version of the site is intentionally built to expose the most relevant hiring
-              information fast. The next iterations can expand into case studies, testimonials, a blog,
-              and a Python-powered backend for contact workflows or content management.
-            </p>
+            <span className="section-eyebrow">{ui.contactSection.eyebrow}</span>
+            <h2>{ui.contactSection.title}</h2>
+            <p>{ui.contactSection.description}</p>
           </div>
 
           <div className="contact-actions">
             <a className="primary-button" href={`mailto:${personalProfile.email}`}>
-              Start a Conversation
+              {ui.contactSection.primaryAction}
               <ArrowUpRightIcon className="button-icon" />
             </a>
             <a
@@ -382,7 +397,7 @@ export function HomePage() {
               rel="noreferrer"
               target="_blank"
             >
-              View LinkedIn
+              {ui.contactSection.secondaryAction}
             </a>
           </div>
 
@@ -402,6 +417,25 @@ export function HomePage() {
           </div>
         </div>
       </section>
+
+      <footer className="site-footer">
+        <div className="footer-copy">
+          <a className="footer-brand" href="#top">
+            <span className="footer-brand-title">{ui.brand.title}</span>
+            <span className="footer-brand-subtitle">{ui.brand.subtitle}</span>
+          </a>
+          <p>{ui.footer.note}</p>
+          <p>{ui.footer.secondaryNote}</p>
+        </div>
+
+        <div className="footer-actions">
+          <LocaleSwitcher
+            currentLocale={locale}
+            label={ui.localeSwitcher.footerLabel}
+            variant="footer"
+          />
+        </div>
+      </footer>
     </main>
   );
 }

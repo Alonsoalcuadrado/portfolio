@@ -5,6 +5,14 @@ import type { SVGProps } from "react";
 
 import { themeStorageKey, type ThemeMode } from "@/lib/theme";
 
+type ThemeToggleLabels = {
+  light: string;
+  dark: string;
+  switchToLight: string;
+  switchToDark: string;
+  toggle: string;
+};
+
 type IconProps = SVGProps<SVGSVGElement>;
 
 function SunIcon(props: IconProps) {
@@ -61,7 +69,11 @@ function applyTheme(theme: ThemeMode) {
   document.documentElement.dataset.theme = theme;
 }
 
-export function ThemeToggle() {
+type ThemeToggleProps = {
+  labels: ThemeToggleLabels;
+};
+
+export function ThemeToggle({ labels }: ThemeToggleProps) {
   const [theme, setTheme] = useState<ThemeMode>("light");
   const [mounted, setMounted] = useState(false);
 
@@ -98,7 +110,7 @@ export function ThemeToggle() {
   }, []);
 
   const nextTheme = theme === "dark" ? "light" : "dark";
-  const label = mounted ? `${theme === "dark" ? "Dark" : "Light"} mode` : "Theme";
+  const label = mounted ? (theme === "dark" ? labels.dark : labels.light) : labels.toggle;
 
   const handleToggle = () => {
     const resolvedTheme = theme === "dark" ? "light" : "dark";
@@ -110,10 +122,10 @@ export function ThemeToggle() {
 
   return (
     <button
-      aria-label={mounted ? `Switch to ${nextTheme} mode` : "Toggle color theme"}
+      aria-label={mounted ? (nextTheme === "dark" ? labels.switchToDark : labels.switchToLight) : labels.toggle}
       className="theme-toggle"
       onClick={handleToggle}
-      title={mounted ? `Switch to ${nextTheme} mode` : "Toggle color theme"}
+      title={mounted ? (nextTheme === "dark" ? labels.switchToDark : labels.switchToLight) : labels.toggle}
       type="button"
     >
       <span aria-hidden="true" className="theme-toggle-track">

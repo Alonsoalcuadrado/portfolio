@@ -19,6 +19,15 @@ type LogoCollectionProps = {
   marks: LogoMark[];
 };
 
+type HeroArtworkProps = {
+  labels: [string, string];
+  chips: [
+    { title: string; detail: string },
+    { title: string; detail: string },
+    { title: string; detail: string }
+  ];
+};
+
 function ProductPreview() {
   return (
     <svg
@@ -172,27 +181,27 @@ function LogoTile({ mark }: { mark: LogoMark }) {
   );
 }
 
-export function HeroArtwork() {
+export function HeroArtwork({ labels, chips }: HeroArtworkProps) {
   return (
     <article className="hero-artwork">
       <div className="hero-artwork-topline">
-        <span className="hero-artwork-label">Concept Preview</span>
-        <span className="hero-artwork-label">Product direction</span>
+        <span className="hero-artwork-label">{labels[0]}</span>
+        <span className="hero-artwork-label">{labels[1]}</span>
       </div>
 
       <div className="hero-artwork-canvas">
         <ProductPreview />
         <div className="floating-chip floating-chip-primary">
-          <span>React + Next.js</span>
-          <small>fast interfaces</small>
+          <span>{chips[0].title}</span>
+          <small>{chips[0].detail}</small>
         </div>
         <div className="floating-chip floating-chip-secondary">
-          <span>Node + Python</span>
-          <small>secure APIs</small>
+          <span>{chips[1].title}</span>
+          <small>{chips[1].detail}</small>
         </div>
         <div className="floating-chip floating-chip-tertiary">
-          <span>AWS delivery</span>
-          <small>cloud-ready</small>
+          <span>{chips[2].title}</span>
+          <small>{chips[2].detail}</small>
         </div>
       </div>
     </article>
