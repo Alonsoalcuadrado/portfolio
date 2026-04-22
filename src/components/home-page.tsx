@@ -12,6 +12,7 @@ import {
   PhoneIcon,
   PinIcon
 } from "@/components/icons";
+import { ThemeToggle } from "@/components/theme-toggle";
 import {
   heroPillars,
   clientMarks,
@@ -83,12 +84,15 @@ export function HomePage() {
           </span>
         </a>
 
-        <nav className="topnav" aria-label="Primary">
-          <a href="#services">Services</a>
-          <a href="#experience">Experience</a>
-          <a href="#stack">Stack</a>
-          <a href="#contact">Contact</a>
-        </nav>
+        <div className="topbar-actions">
+          <nav className="topnav" aria-label="Primary">
+            <a href="#services">Services</a>
+            <a href="#experience">Experience</a>
+            <a href="#stack">Stack</a>
+            <a href="#contact">Contact</a>
+          </nav>
+          <ThemeToggle />
+        </div>
       </header>
 
       <section className="hero-panel" id="top">
