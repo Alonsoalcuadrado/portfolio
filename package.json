@@ -1,0 +1,36 @@
+{
+  "name": "alonsoalcuadrado-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A premium recruiter-focused personal site for Erick Alonso.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "keywords": [
+    "nextjs",
+    "portfolio",
+    "personal-site",
+    "recruiter-landing"
+  ],
+  "author": "Erick Roberto Alonso Alonso",
+  "license": "MIT",
+  "dependencies": {
+    "@fontsource/manrope": "^5.0.18",
+    "@fontsource/sora": "^5.0.18",
+    "next": "^14.2.0",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0",
+    "simple-icons": "^16.17.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "eslint": "^8.57.0",
+    "eslint-config-next": "^14.2.0",
+    "typescript": "^5.4.0"
+  }
+}
